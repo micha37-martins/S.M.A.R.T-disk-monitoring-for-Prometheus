@@ -64,7 +64,7 @@ parse_smartctl_info_json() {
   local json="$3"
   local labels="disk=\"${disk}\",type=\"${disk_type}\""
 
-  declare -a keys_general=("model_family" "model_name" "device_model" "serial_number" "firmware_version" "vendor" "product" "revision" "lun_id")
+  declare -a keys_general=("model_family" "model_name" "device_model" "serial_number" "firmware_version" "vendor" "product" "revision" "lun_id" "user_capacity.bytes")
   declare -a keys_binary=("smart_support.available" "smart_support.enabled" "smart_status.passed")
 
   # Print the extracted information in Prometheus format
@@ -76,7 +76,7 @@ EOF
 
   for key in "${keys_general[@]}"; do
   # Added escaping for special characters
-    device_infos+="$key="\"$(jq -r --arg key "$key" '.[$key] // empty' <<< "$json" | sed 's/"/\\"/g')\"\,
+  	device_infos+="$key="\"$(jq -r --arg key "$key" 'getpath($key | split(".")) // empty' <<< "$json" | sed 's/"/\\"/g')\"\,
   done
 
   # Remove the last comma
@@ -97,6 +97,12 @@ EOF
     fi
     echo "$(echo "$key" | tr '.' '_'){${labels}} ${value}"
   done
+  
+  local disk_size_bytes	
+  disk_size_bytes=$(echo "$json" | jq -r '.user_capacity.bytes // empty')
+  if [[ -n "$disk_size_bytes" && "$disk_size_bytes" != "null" ]]; then
+    echo "disk_total_bytes{${labels},model_name=\"${model_name}\"} ${disk_size_bytes}"
+  fi
 }
 
 # Parse and extract ATA SMART attributes from the provided JSON.
