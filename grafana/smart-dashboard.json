@@ -1266,7 +1266,20 @@
           },
           "unit": "short"
         },
-        "overrides": []
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "user_capacity_bytes"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "decbytes"
+            }
+            ]
+          }
+        ]
       },
       "gridPos": {
         "h": 7,
@@ -1308,6 +1321,7 @@
         {
           "id": "filterFieldsByName",
           "options": {
+            "byVariable": false,
             "include": {
               "names": [
                 "disk",
@@ -1316,7 +1330,8 @@
                 "model_family",
                 "model_name",
                 "serial_number",
-                "type"
+                "type",
+                "user_capacity_bytes"
               ]
             }
           }
@@ -1329,14 +1344,17 @@
             "indexByName": {
               "Value": 7,
               "disk": 1,
-              "firmware_version": 5,
+              "firmware_version": 6,
               "instance": 0,
-              "model_family": 4,
+              "model_family": 5,
               "model_name": 3,
-              "serial_number": 6,
-              "type": 2
+              "serial_number": 8,
+              "type": 2,
+              "user_capacity_bytes": 4
             },
-            "renameByName": {}
+            "renameByName": {
+              "user_capacity_bytes": "disk_size"
+            }
           }
         },
         {
