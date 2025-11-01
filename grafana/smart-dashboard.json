@@ -1270,7 +1270,7 @@
           {
             "matcher": {
               "id": "byName",
-              "options": "user_capacity_bytes"
+              "options": "disk_size"
             },
             "properties": [
               {
@@ -1314,10 +1314,27 @@
           "interval": "",
           "intervalFactor": 1,
           "refId": "A"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "editorMode": "code",
+          "expr": "smartmon_user_capacity_bytes",
+          "format": "table",
+          "instant": true,
+          "interval": "",
+          "intervalFactor": 1,
+          "refId": "B"
         }
       ],
       "title": "Device_Info",
       "transformations": [
+        {
+          "id": "merge",
+          "options": {}
+        },
         {
           "id": "filterFieldsByName",
           "options": {
@@ -1331,7 +1348,7 @@
                 "model_name",
                 "serial_number",
                 "type",
-                "user_capacity_bytes"
+                "Value"
               ]
             }
           }
@@ -1342,18 +1359,17 @@
             "excludeByName": {},
             "includeByName": {},
             "indexByName": {
-              "Value": 7,
+              "Value": 4,
               "disk": 1,
               "firmware_version": 6,
               "instance": 0,
               "model_family": 5,
               "model_name": 3,
               "serial_number": 8,
-              "type": 2,
-              "user_capacity_bytes": 4
+              "type": 2
             },
             "renameByName": {
-              "user_capacity_bytes": "disk_size"
+              "Value": "disk_size"
             }
           }
         },
