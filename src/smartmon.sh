@@ -3,7 +3,7 @@
 # This script is designed to collect SMART data from various types of
 # disks (ATA, NVMe) and format it for Prometheus monitoring.
 
-smartmon_version="0.3.16"
+smartmon_version="0.3.17"
 
 # Configurable flag to indicate Seagate-specific behavior
 seagate_special=false
@@ -101,7 +101,7 @@ EOF
   local disk_size_bytes	
   disk_size_bytes=$(echo "$json" | jq -r '.user_capacity.bytes // empty')
   if [[ -n "$disk_size_bytes" && "$disk_size_bytes" != "null" ]]; then
-    echo "disk_total_bytes{${labels},model_name=\"${model_name}\"} ${disk_size_bytes}"
+    echo "user_capacity_bytes{${labels}} ${disk_size_bytes}"
   fi
 }
 
