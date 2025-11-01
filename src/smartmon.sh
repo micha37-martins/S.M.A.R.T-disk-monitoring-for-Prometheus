@@ -76,7 +76,9 @@ EOF
 
   for key in "${keys_general[@]}"; do
   # Added escaping for special characters
-  	device_infos+="$key="\"$(jq -r --arg key "$key" 'getpath($key | split(".")) // empty' <<< "$json" | sed 's/"/\\"/g')\"\,
+  # Replace dots with underscores in label names for Prometheus compatibility
+  	label_name="${key//./_}"
+  	device_infos+="$label_name="\"$(jq -r --arg key "$key" 'getpath($key | split(".")) // empty' <<< "$json" | sed 's/"/\\"/g')\"\,
   done
 
   # Remove the last comma
