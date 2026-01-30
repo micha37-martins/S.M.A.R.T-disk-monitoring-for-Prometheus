@@ -311,7 +311,7 @@ process_device() {
 
   # Get and parse SMART information
   local info_json
-  info_json=$(/usr/sbin/smartctl -i -j "${disk}")
+  info_json=$(/usr/sbin/smartctl -i --health -j "${disk}")
 
   parse_smartctl_info_json "${disk}" "${type}" "${info_json}"
 
